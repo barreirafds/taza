@@ -1,0 +1,21 @@
+{
+  "name": "taza",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  },
+  "scripts": {
+    "dev:business": "npm run dev -w business-dashboard",
+    "dev:admin": "npm run dev -w admin-dashboard",
+    "dev:marketing": "npm run dev -w marketing-website",
+    "dev:portal": "npm run dev -w customer-portal",
+    "build": "npm run build -w business-dashboard && npm run build -w admin-dashboard && npm run build -w marketing-website && npm run build -w customer-portal",
+    "typecheck": "npm run typecheck -w business-dashboard && npm run typecheck -w admin-dashboard && npm run typecheck -w marketing-website && npm run typecheck -w customer-portal",
+    "test:web": "playwright test"
+  }
+}
