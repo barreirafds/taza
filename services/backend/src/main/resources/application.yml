@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: taza
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+taza:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-me-please-32b-min!!}
+    access-ttl: ${JWT_ACCESS_TTL:15m}
+    refresh-ttl: ${JWT_REFRESH_TTL:30d}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:5174,http://localhost:5175,http://localhost:5176}
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:}
+    publishable-key: ${STRIPE_PUBLISHABLE_KEY:}
+    webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+    success-url: ${STRIPE_SUCCESS_URL:http://localhost:5173/subscription/success}
+    cancel-url: ${STRIPE_CANCEL_URL:http://localhost:5173/subscription/cancel}
+    portal-return-url: ${STRIPE_PORTAL_RETURN_URL:http://localhost:5173/subscription}
+    trial-days: ${TAZA_TRIAL_DAYS:14}
+    prices:
+      essential-monthly: ${STRIPE_PRICE_ESSENTIAL_MONTHLY:}
+      essential-yearly: ${STRIPE_PRICE_ESSENTIAL_YEARLY:}
+      pro-monthly: ${STRIPE_PRICE_PRO_MONTHLY:}
+      pro-yearly: ${STRIPE_PRICE_PRO_YEARLY:}
+      business-monthly: ${STRIPE_PRICE_BUSINESS_MONTHLY:}
+      business-yearly: ${STRIPE_PRICE_BUSINESS_YEARLY:}
+  apple:
+    team-id: ${APPLE_TEAM_ID:}
+    pass-type-id: ${APPLE_PASS_TYPE_ID:}
+    certificate-path: ${APPLE_PASS_CERTIFICATE_PATH:}
+    certificate-password: ${APPLE_PASS_CERTIFICATE_PASSWORD:}
+    wwdr-certificate-path: ${APPLE_WWDR_CERTIFICATE_PATH:}
+    web-service-url: ${APPLE_WALLET_WEB_SERVICE_URL:http://localhost:8080/wallet/apple}
+  google:
+    issuer-id: ${GOOGLE_WALLET_ISSUER_ID:}
+    credentials-path: ${GOOGLE_APPLICATION_CREDENTIALS:}
+  storage:
+    directory: ${STORAGE_DIRECTORY:./var/storage}
+    public-base-url: ${STORAGE_PUBLIC_BASE_URL:http://localhost:8080/api/v1/assets}
+  mail:
+    from: ${MAIL_FROM:noreply@localhost}
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:1025}
+  urls:
+    business-dashboard: ${BUSINESS_DASHBOARD_URL:http://localhost:5173}
+    admin-dashboard: ${ADMIN_DASHBOARD_URL:http://localhost:5174}
+    marketing: ${MARKETING_URL:http://localhost:5175}
+    customer-portal: ${CUSTOMER_PORTAL_URL:http://localhost:5176}
+    backend: ${BACKEND_URL:http://localhost:8080}
+  dev-seed: ${TAZA_DEV_SEED:true}

@@ -1,0 +1,43 @@
+# Secrets and local env
+.env
+.env.local
+.env.*.local
+*.p12
+*.pem
+*.jks
+*.keystore
+google-credentials.json
+
+# Java
+services/backend/target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+
+# Node
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Flutter
+apps/business-mobile/.dart_tool/
+apps/business-mobile/build/
+apps/business-mobile/.flutter-plugins
+apps/business-mobile/.flutter-plugins-dependencies
+apps/business-mobile/android/.gradle/
+apps/business-mobile/android/local.properties
+apps/business-mobile/ios/Pods/
+apps/business-mobile/ios/.symlinks/
+apps/business-mobile/**/Generated.xcconfig
+apps/business-mobile/**/flutter_export_environment.sh
+
+# Local storage and logs
+var/
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store

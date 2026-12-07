@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/taza_test}
+    username: ${DATABASE_USERNAME:taza}
+    password: ${DATABASE_PASSWORD:taza}
+    hikari:
+      maximum-pool-size: 5
+
+taza:
+  dev-seed: false
+  jwt:
+    secret: test-secret-key-must-be-at-least-32-bytes
+  stripe:
+    webhook-secret: whsec_test_secret_value_for_unit_tests
+    prices:
+      essential-monthly: price_test_essential_monthly
+      essential-yearly: price_test_essential_yearly
+      pro-monthly: price_test_pro_monthly
+      pro-yearly: price_test_pro_yearly
+      business-monthly: price_test_business_monthly
+      business-yearly: price_test_business_yearly
+
+logging:
+  level:
+    app.taza: WARN
+    org.springframework: WARN
