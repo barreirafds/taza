@@ -34,6 +34,8 @@ public class SecurityConfig {
         TenantFilter tenantFilter = new TenantFilter(users, memberships);
         RateLimitFilter rateLimitFilter = new RateLimitFilter();
         http.csrf(AbstractHttpConfigurer::disable)
+                .httpBasic(AbstractHttpConfigurer::disable)
+                .formLogin(AbstractHttpConfigurer::disable)
                 .cors(customizer -> customizer.configurationSource(cors))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(errors -> errors
